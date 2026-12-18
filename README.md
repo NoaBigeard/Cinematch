@@ -25,6 +25,12 @@ python projet/experiences.py
 streamlit run projet/app.py
 ```
 
+Si le téléchargement automatique des données échoue, ouvre l'URL suivante dans ton navigateur pour télécharger l'archive ZIP :
+
+https://files.grouplens.org/datasets/movielens/ml-100k.zip
+
+Décompresse l'archive, puis place le dossier `ml-100k` dans `projet/data/`. Vérifie que le fichier `projet/data/ml-100k/u.data` existe. Ces données sont ignorées par Git et ne doivent pas être ajoutées au dépôt.
+
 Les tableaux (CSV) et les graphiques (PNG) des expériences sont écrits dans `projet/resultats/`.
 
 ## Organisation du dépôt

@@ -1,0 +1,12 @@
+**/venv/
+**/.venv/
+**/__pycache__/
+*.py[cod]
+
+projet/data/ml-100k/
+
+.env
+.env.*
+!.env.example
+**/.streamlit/secrets.toml
+*.log
