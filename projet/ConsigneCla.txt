@@ -1,0 +1,115 @@
+Excellent choix ! 🎬 Je pense que CineMatch est un très bon sujet pour ton projet de BUT Informatique. Il est concret, intéressant à présenter et surtout, il permet d'exploiter en profondeur la SVD, qui est l'une des notions importantes de ton cours.
+
+On va donc partir sur un projet suffisamment ambitieux pour viser une très bonne note, mais réalisable seul en moins de deux semaines.
+1. Présentation du projet
+andersenlab.com
+
+
+CineMatch
+Sujet retenu
+Système intelligent de recommandation de films basé sur la décomposition en valeurs singulières (SVD).
+
+L'application analyse les notes attribuées par différents utilisateurs afin de découvrir leurs préférences et de leur recommander des films susceptibles de leur plaire.
+
+Problématique du projet :
+
+Dans quelle mesure la décomposition en valeurs singulières permet-elle de prédire les préférences des utilisateurs et de produire des recommandations pertinentes à partir d'une matrice de notes incomplète ?
+
+C'est une vraie problématique mathématique, et tu pourras y répondre grâce à tes expérimentations.
+2. Les fonctionnalités de l'application
+Je te propose de développer 5 fonctionnalités.
+Fonctionnalité	Description
+Catalogue	Afficher les films disponibles
+Notation	Permettre à l'utilisateur de noter les films
+Recommandations	Proposer des films personnalisés
+Statistiques	Afficher les préférences et les notes
+Analyse SVD	Comparer les résultats selon différents rangs
+3. Les technologies à utiliser
+Je te recommande de rester sur une stack Python simple.
+
+
+Python
+
+Langage principal
+
+
+
+
+NumPy
+
+Calcul matriciel et décomposition SVD
+
+
+
+
+Pandas
+
+Manipulation des données
+
+
+
+
+Streamlit
+
+Interface web interactive
+
+
+
+
+Matplotlib
+
+Graphiques et expérimentations
+
+
+
+Pour les données, on utilisera MovieLens. Je te conseille de commencer avec MovieLens 100K : environ 100 000 notes, 943 utilisateurs et 1 682 films. C'est largement suffisant pour un projet individuel.
+4. Le fonctionnement mathématique
+C'est la partie la plus importante pour ta note.
+
+Ton système commencera par construire une matrice :
+\[
+A =
+\begin{pmatrix}
+5 & 4 & 0 & 2\\
+4 & 0 & 5 & 0\\
+0 & 3 & 4 & 5
+\end{pmatrix}
+\]
+
+- Les lignes représentent les utilisateurs.
+- Les colonnes représentent les films.
+- Les nombres représentent les notes.
+- Les zéros représentent les notes manquantes, et non des notes réellement attribuées.
+Ensuite, tu réalises une décomposition :
+\[
+A=U\Sigma V^T
+\]
+
+Tu conserves uniquement les \(k\) plus grandes valeurs singulières :
+\[
+A_k=U_k\Sigma_kV_k^T
+\]
+
+Tu obtiens ainsi une approximation de la matrice initiale.
+
+Les valeurs reconstituées permettent d'estimer les notes manquantes, puis de recommander les films les mieux notés par le modèle.
+
+Attention à un point technique important : pour une évaluation rigoureuse, il faudra séparer les notes d'entraînement et de test avant de calculer la SVD. Il faudra également traiter les valeurs manquantes correctement et éviter de les considérer comme de véritables zéros.
+
+
+6. Les expériences indispensables pour viser une bonne note
+Je veux vraiment que tu consacres du temps à cette partie.
+Je te recommande au minimum les expériences suivantes :
+
+1. Influence du rang : comparer les performances avec \(k=2,5,10,20,50\).
+2. Qualité des prédictions : calculer la RMSE sur des notes jamais utilisées pendant l'entraînement.
+3. Compression : calculer l'énergie conservée par les valeurs singulières.
+4. Quantité de données : comparer les résultats avec 20 %, 50 % et 80 % des données d'entraînement.
+5. Méthode de référence : comparer la SVD à une prédiction basée sur les moyennes des utilisateurs ou des films.
+
+Pour chaque expérience, tu devras expliquer ce que tu observes et pourquoi.
+
+et voici les consignes du prof :
+
+
+fais moi une archive que je vais modifier ensuite

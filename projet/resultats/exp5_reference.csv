@@ -1,0 +1,5 @@
+methode,rmse_test
+moyenne globale,1.1262698524887365
+moyenne par utilisateur,1.0389599603508866
+moyenne par film,1.0300505095134986
+SVD (k=10),0.9835477955738923
